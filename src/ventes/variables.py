@@ -147,3 +147,16 @@ def ajouter_references(df: pd.DataFrame, horizon: int) -> pd.DataFrame:
         lambda s: s.shift(horizon).rolling(28, min_periods=14).mean()
     )
     return sortie
+
+def ajouter_references_consigne(df: pd.DataFrame) -> pd.DataFrame:
+    """Les formules LITTÉRALES de l'énoncé : y[t-1] et y[t-7].
+
+    """
+    sortie = df.copy()
+    ventes = sortie.groupby(CLES, observed=True)["sales"]
+    sortie["consigne_persistance"] = ventes.shift(1)
+    sortie["consigne_saisonniere"] = ventes.shift(7)
+    sortie["consigne_moyenne28"] = ventes.transform(
+        lambda s: s.shift(1).rolling(28, min_periods=14).mean()
+    )
+    return sortie

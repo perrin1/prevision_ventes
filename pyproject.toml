@@ -40,13 +40,19 @@ ignore = [
     "E501",
     # Les docstrings sont en francais et emploient les signes typographiques
     # corrects : x pour un croisement de dimensions, - pour un nombre negatif.
-    # RUF002 les signale comme ambigus ; ici c'est voulu.
+    # RUF001/002/003 les signalent comme ambigus ; ici c'est voulu.
+    "RUF001",
     "RUF002",
     "RUF003",
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "notebooks/*" = ["E402"]
+# Les points d'entree inserent src/ dans sys.path avant d'importer ventes,
+# et reprennent les alias VAL / V des notebooks.
+"scripts/*" = ["E402", "N812"]
+"app/*" = ["E402", "N812"]
+"tests/*" = ["N812", "RUF007"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

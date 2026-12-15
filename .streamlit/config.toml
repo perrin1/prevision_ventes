@@ -1,0 +1,11 @@
+# Palette sémantique : l'ordre compte. Le graphique déclare ses séries dans
+# l'ordre réel / modèle / naïve saisonnière, Vega leur attribue ces couleurs
+# dans cet ordre. Les couleurs ne sont donc pas écrites dans le code du
+# graphique, elles sont ici.
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+chartCategoricalColors = ["#111827", "#2563eb", "#f59e0b", "#059669", "#dc2626"]
+
+[browser]
+gatherUsageStats = false

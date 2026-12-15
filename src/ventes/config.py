@@ -1,7 +1,6 @@
+import datetime as dt
 from pathlib import Path
 from typing import Final
-import datetime as dt
-
 
 RACINE: Final[Path] = Path(__file__).resolve().parents[2]
 

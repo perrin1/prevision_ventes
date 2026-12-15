@@ -6,13 +6,11 @@ data/processed/*
 !data/interim/.gitkeep
 !data/processed/.gitkeep
 
-# Modèles et expériences
 models/*
 !models/.gitkeep
 mlruns/
 mlartifacts/
 
-# Python
 __pycache__/
 *.py[cod]
 .venv/
@@ -21,10 +19,8 @@ venv/
 build/
 dist/
 
-# Jupyter
 .ipynb_checkpoints/
 
-# Outils
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -35,6 +31,5 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Secrets — jamais
 kaggle.json
 .env

@@ -88,50 +88,6 @@ def evaluer(
         modele.fit(train[variables], train["sales"], categorical_feature=["family"])
 
         verite = test["sales"].to_numpy()
-
-        prevu = np.clip(modele.predict(test[variables]), 0, None)
-
-        mesures = mesurer(verite, prevu)
-        mesures |= {"pli": p.numero, "n_train": len(train), "n_test": len(test),
-                    "jours_train": train["date"].nunique()}
-        lignes.append(mesures)
-        predictions.append(pd.DataFrame({"verite": verite, "prevu": prevu, "pli": p.numero}))
-
-    return pd.DataFrame(lignes).set_index("pli"), pd.concat(predictions, ignore_index=True)
-
-
-def resumer(table: pd.DataFrame, predictions: pd.DataFrame) -> pd.Series:
-    """Les deux chiffres à ne pas confondre, plus la dispersion."""
-    return pd.Series({
-        "RMSE moyenne des plis": table["RMSE"].mean(),
-        "RMSE mise en commun": rmse(predictions["verite"].to_numpy(),
-                                    predictions["prevu"].to_numpy()),
-        "RMSE min": table["RMSE"].min(),
-        "RMSE max": table["RMSE"].max(),
-        "étendue %": (table["RMSE"].max() / table["RMSE"].min() - 1) * 100,
-        "MAE moyenne": table["MAE"].mean(),
-        "RMSLE moyenne": table["RMSLE"].mean(),
-    })
-
-
-
-def evaluer(
-    base: pd.DataFrame,
-    variables: list[str],
-    plis: list[Pli],
-    fabrique,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-
-    lignes, predictions = [], []
-
-    for p in plis:
-        train = base[base["date"].between(p.train_debut, p.train_fin)]
-        test = base[base["date"].between(p.test_debut, p.test_fin)]
-
-        modele = fabrique()
-        modele.fit(train[variables], train["sales"], categorical_feature=["family"])
-
-        verite = test["sales"].to_numpy()
         # Le clip n'est pas cosmétique : un modèle de régression prédit
         # des ventes négatives, que la RMSLE refuse et que le métier
         # refuse aussi.
